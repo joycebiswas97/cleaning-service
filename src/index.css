@@ -1,0 +1,10 @@
+@import "tailwindcss";
+
+html {
+  scroll-behavior: smooth;
+}
+.icons{
+  display:flex;
+  align-items: center;
+  gap: 5px;
+}
