@@ -1,7 +1,7 @@
 import { FaHome,FaStar } from "react-icons/fa";
 import { FcAbout } from "react-icons/fc";
 import { MdMiscellaneousServices } from "react-icons/md";
-import icon from '../assets/icon.png'
+import icon from '../assets/logo.png'
 
 const menu=[
     {
@@ -23,10 +23,10 @@ const menu=[
 ]
 function Navbar() {
     return(
-        <div className="flex justify-between items-center h-25 md:h-20 p-3 md:p-10 bg-[#5E7AC4]">
-            <div className="flex flex-col md:flex-row items-center gap-2">
-                <img src={icon} alt="icon" className="w-10 h-10 md:w-15 md:h-15 rounded mt-3 md:mt-0" />
-                <h1 className="text-lg md:text-2xl">SparkleClean</h1>
+        <div className="sticky top-0 z-50 flex justify-between items-center h-15 md:h-20 p-3 md:p-10 bg-[#F8FAFC80] backdrop-blur-sm">
+            <div className="flex md:flex-row items-center gap-2">
+                <img src={icon} alt="icon" className="w-12 h-12 md:w-18 md:h-18 rounded mt-0" />
+                <h1 className="text-lg md:text-3xl font-bold">Cleanlee</h1>
             </div>
             
             <ul className='gap-3 text-sm md:text-base flex md:flex-row md:gap-10 items-center'> 
