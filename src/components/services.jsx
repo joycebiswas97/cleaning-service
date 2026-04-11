@@ -5,7 +5,7 @@ import moveInClean from '../assets/moveIn.jpg'
 
 function Services() {
     return(
-        <section className="py-[50px] px-[5%] mx-0 md:mx-[10%] bg-slate-50 text-slate-700 font-sans md:py-[80px] md:px-[10%]">
+        <section id="services" className="py-[50px] px-[5%] mx-0 md:mx-[10%] bg-slate-50 text-slate-700 font-sans md:py-[80px] md:px-[10%]">
             <div className="text-center max-w-[600px] mx-auto mb-[50px]">
                 <h2 className="text-[2rem] md:text-[2.5rem] text-slate-900 mb-4 font-bold">Our Services</h2>
                 <p className="text-lg text-slate-500 leading-[1.6]">We offer a comprehensive range of cleaning services to meet all your needs</p>

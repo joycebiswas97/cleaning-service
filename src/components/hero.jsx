@@ -2,7 +2,7 @@ import heroImage from '../assets/hero.jpg'
 
 function Hero() {
     return (
-        <div className="relative text-left text-white w-full min-h-[500px] md:min-h-[600px] flex items-center justify-start overflow-hidden">
+        <div id="home" className="relative text-left text-white w-full min-h-[500px] md:h-[800px] flex items-center justify-start overflow-hidden">
             {/* Background Image Layer */}
             <div className="absolute inset-0 z-0">
                 <img src={heroImage} alt="hero" className="w-full h-full object-cover" />
