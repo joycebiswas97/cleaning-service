@@ -1,5 +1,5 @@
 import { useState } from "react";
-
+import { FiPhone, FiMail, FiMapPin } from "react-icons/fi";
 function Contact() {
     const [form, setForm] = useState({ name: "", email: "", phone: "", service: "", message: "" });
     const [submitted, setSubmitted] = useState(false);
@@ -15,10 +15,9 @@ function Contact() {
     ];
 
     const contactInfo = [
-        { icon: "📍", title: "Our Office", detail: "Kolkata, West Bengal" },
-        { icon: "📞", title: "Phone", detail: "+91 7602314234" },
-        { icon: "✉️", title: "Email", detail: "hello@sparkleclean.com" },
-        { icon: "🕐", title: "Working Hours", detail: "Mon – Sat: 8:00 AM – 7:00 PM" },
+        { icon: <FiPhone size={22} />, title: "Phone", detail: ["+91 7602314234"] },
+        { icon: <FiMail size={22} />, title: "Email", detail: ["hello@cleanlee.com"] },
+        { icon: <FiMapPin size={22} />, title: "Address", detail: ["Kolkata, West Bengal"] },
     ];
 
     const validate = () => {
@@ -85,62 +84,85 @@ function Contact() {
                 </p>
             </div>
 
-            {/* Contact Info Cards */}
-            <div
-                style={{
-                    display: "grid",
-                    gridTemplateColumns: "repeat(auto-fit, minmax(200px, 1fr))",
-                    gap: "24px",
-                    padding: "60px 60px 20px",
-                    backgroundColor: "#f8faff",
-                }}
-            >
-                {contactInfo.map((info, i) => (
-                    <div
-                        key={i}
-                        style={{
-                            background: "white",
-                            borderRadius: "16px",
-                            padding: "32px 20px",
-                            textAlign: "center",
-                            boxShadow: "0 4px 20px rgba(56,82,180,0.08)",
-                            border: "1px solid #e2e8f0",
-                            transition: "transform 0.2s, box-shadow 0.2s",
-                        }}
-                        onMouseEnter={(e) => {
-                            e.currentTarget.style.transform = "translateY(-6px)";
-                            e.currentTarget.style.boxShadow = "0 12px 30px rgba(56,82,180,0.15)";
-                        }}
-                        onMouseLeave={(e) => {
-                            e.currentTarget.style.transform = "translateY(0)";
-                            e.currentTarget.style.boxShadow = "0 4px 20px rgba(56,82,180,0.08)";
-                        }}
-                    >
-                        <div style={{ fontSize: "2.2rem", marginBottom: "12px" }}>{info.icon}</div>
-                        <h3 style={{ fontWeight: "700", fontSize: "1rem", color: "#3852B4", marginBottom: "8px" }}>
-                            {info.title}
-                        </h3>
-                        <p style={{ color: "#64748b", fontSize: "0.88rem", lineHeight: "1.6" }}>{info.detail}</p>
-                    </div>
-                ))}
-            </div>
 
-            {/* Form + Map Section */}
+
+            {/* Top Row: Map & Contact Info */}
             <div
                 style={{
                     display: "flex",
                     flexWrap: "wrap",
                     gap: "40px",
-                    padding: "50px 60px 80px",
+                    padding: "50px 60px 40px",
                     backgroundColor: "#f8faff",
-                    alignItems: "flex-start",
+                    alignItems: "stretch",
                 }}
             >
-                {/* Contact Form */}
+                {/* Contact Info Card */}
+                <div style={{
+                    flex: "1",
+                    minWidth: "300px",
+                    background: "white",
+                    borderRadius: "20px",
+                    padding: "48px 40px",
+                    border: "1px solid #e2e8f0",
+                    boxShadow: "0 8px 40px rgba(56,82,180,0.1)"
+                }}>
+                    <h2 style={{ fontSize: "1.5rem", fontWeight: "700", marginBottom: "32px", color: "#1e293b" }}>Contact Information</h2>
+                    <div style={{ display: "flex", flexDirection: "column", gap: "28px" }}>
+                        {contactInfo.map((info, i) => (
+                            <div key={i} style={{ display: "flex", alignItems: "flex-start", gap: "20px" }}>
+                                <div style={{ color: "#3852B4", marginTop: "2px" }}>
+                                    {info.icon}
+                                </div>
+                                <div>
+                                    <h3 style={{ fontWeight: "700", fontSize: "1.05rem", color: "#1e293b", marginBottom: "6px" }}>{info.title}</h3>
+                                    {info.detail.map((line, idx) => (
+                                        <p key={idx} style={{ color: "#64748b", fontSize: "0.95rem", lineHeight: "1.6", margin: 0 }}>{line}</p>
+                                    ))}
+                                </div>
+                            </div>
+                        ))}
+                    </div>
+                </div>
+
+                {/* Google Map Embed */}
                 <div
                     style={{
-                        flex: "1",
+                        flex: "2",
                         minWidth: "300px",
+                        borderRadius: "20px",
+                        overflow: "hidden",
+                        boxShadow: "0 8px 40px rgba(56,82,180,0.1)",
+                        border: "1px solid #e2e8f0",
+                        minHeight: "420px",
+                    }}
+                >
+                    <iframe
+                        title="Location"
+                        src="https://maps.google.com/maps?q=Kolkata,%20West%20Bengal&t=&z=13&ie=UTF8&iwloc=&output=embed"
+                        width="100%"
+                        height="100%"
+                        style={{ border: 0, minHeight: "100%", display: "block" }}
+                        allowFullScreen=""
+                        loading="lazy"
+                        referrerPolicy="no-referrer-when-downgrade"
+                    />
+                </div>
+            </div>
+
+            {/* Bottom Row: Contact Form */}
+            <div
+                style={{
+                    padding: "0 60px 80px",
+                    backgroundColor: "#f8faff",
+                    display: "flex",
+                    justifyContent: "center"
+                }}
+            >
+                <div
+                    style={{
+                        width: "100%",
+                        maxWidth: "800px",
                         background: "white",
                         borderRadius: "20px",
                         padding: "48px 40px",
@@ -278,30 +300,6 @@ function Contact() {
                             </form>
                         </>
                     )}
-                </div>
-
-                {/* Google Map Embed */}
-                <div
-                    style={{
-                        flex: "1",
-                        minWidth: "300px",
-                        borderRadius: "20px",
-                        overflow: "hidden",
-                        boxShadow: "0 8px 40px rgba(56,82,180,0.1)",
-                        border: "1px solid #e2e8f0",
-                        minHeight: "420px",
-                    }}
-                >
-                    <iframe
-                        title="SparkleClean Location"
-                        src="https://maps.google.com/maps?q=Kolkata,%20West%20Bengal&t=&z=13&ie=UTF8&iwloc=&output=embed"
-                        width="100%"
-                        height="100%"
-                        style={{ border: 0, minHeight: "460px", display: "block" }}
-                        allowFullScreen=""
-                        loading="lazy"
-                        referrerPolicy="no-referrer-when-downgrade"
-                    />
                 </div>
             </div>
 
