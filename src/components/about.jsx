@@ -1,3 +1,7 @@
+import user1 from '../assets/user1.jpg';
+import user2 from '../assets/user2.jpg';
+import user3 from '../assets/user3.jpg';
+
 function About() {
     const values = [
         {
@@ -23,9 +27,9 @@ function About() {
     ];
 
     const team = [
-        { name: "Sarah Mitchell", role: "Founder & CEO", emoji: "👩‍💼" },
-        { name: "James Carter", role: "Head of Operations", emoji: "👨‍💼" },
-        { name: "Priya Sharma", role: "Lead Cleaning Specialist", emoji: "👩‍🔧" },
+        { name: "Sarah Mitchell", role: "Founder & CEO", image: user1 },
+        { name: "James Carter", role: "Head of Operations", image: user2 },
+        { name: "Priya Sharma", role: "Lead Cleaning Specialist", image: user3 },
     ];
 
     return (
@@ -41,7 +45,7 @@ function About() {
                 }}
             >
                 <h1 style={{ fontSize: "2.8rem", fontWeight: "800", marginBottom: "16px" }}>
-                    About SparkleClean
+                    About Cleanlee
                 </h1>
                 <p style={{ fontSize: "1.2rem", maxWidth: "600px", margin: "0 auto", opacity: 0.9 }}>
                     We're more than a cleaning company — we're your partners in creating clean,
@@ -84,7 +88,7 @@ function About() {
                         Cleaning Spaces,<br />Changing Lives
                     </h2>
                     <p style={{ color: "#475569", lineHeight: "1.8", fontSize: "1rem" }}>
-                        At SparkleClean, our mission is simple: deliver exceptional, reliable cleaning
+                        At Cleanlee, our mission is simple: deliver exceptional, reliable cleaning
                         services that make everyday life easier. Founded in 2014, we've grown from a
                         small local team to a trusted name serving hundreds of happy clients.
                     </p>
@@ -148,7 +152,7 @@ function About() {
             {/* Why Choose Us */}
             <div style={{ padding: "70px 60px", backgroundColor: "white", textAlign: "center" }}>
                 <h2 style={{ fontSize: "2rem", fontWeight: "800", marginBottom: "12px" }}>
-                    Why Choose SparkleClean?
+                    Why Choose Cleanlee?
                 </h2>
                 <p style={{ color: "#64748b", maxWidth: "540px", margin: "0 auto 48px" }}>
                     We go above and beyond to make sure every visit leaves you completely satisfied.
@@ -232,8 +236,12 @@ function About() {
                                 border: "1px solid #e2e8f0",
                             }}
                         >
-                            <div style={{ fontSize: "3.5rem", marginBottom: "16px" }}>
-                                {member.emoji}
+                            <div style={{ marginBottom: "20px", display: "flex", justifyContent: "center" }}>
+                                <img 
+                                    src={member.image} 
+                                    alt={member.name} 
+                                    style={{ width: "90px", height: "90px", borderRadius: "50%", objectFit: "cover", border: "3px solid #e8eeff", boxShadow: "0 4px 10px rgba(56,82,180,0.15)" }} 
+                                />
                             </div>
                             <h3 style={{ fontWeight: "700", fontSize: "1.05rem", color: "#1e293b" }}>
                                 {member.name}
@@ -266,7 +274,7 @@ function About() {
                     Ready for a Cleaner Space?
                 </h2>
                 <p style={{ opacity: 0.85, marginBottom: "28px", fontSize: "1.05rem" }}>
-                    Book your first cleaning session today and experience the SparkleClean difference.
+                    Book your first cleaning session today and experience the Cleanlee difference.
                 </p>
                 <button
                     style={{
