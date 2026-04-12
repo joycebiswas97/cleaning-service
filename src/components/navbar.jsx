@@ -95,7 +95,7 @@ function Navbar() {
                 </ul>
 
                 <div className="flex items-center gap-2 md:gap-3">
-                    <div className='bg-[#3852B4] hover:bg-[#203c9e] text-white px-4 py-2 md:px-5 md:py-2.5 rounded-full text-sm md:text-base font-medium cursor-pointer hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300'>Get the app</div>
+                    <a href="#"><div className='bg-[#3852B4] hover:bg-[#203c9e] text-white px-4 py-2 md:px-5 md:py-2.5 rounded-full text-sm md:text-base font-medium cursor-pointer hover:-translate-y-0.5 hover:shadow-lg transition-all duration-300'>Get the app</div></a>
                     <div className="md:hidden flex items-center pr-2">
                         <button 
                             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

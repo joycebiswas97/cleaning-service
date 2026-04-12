@@ -16,8 +16,9 @@ function Hero() {
                     <p className="text-sm md:text-lg mb-6 text-slate-200">Life is unpredictable, but your home's cleanliness shouldn't be. Choose <span className="font-bold text-white">Instant Clean</span> for a pro at your door within hours, or <span className="font-bold text-white">Scheduled Shine</span> to pick a time that fits perfectly into your week. Professional care, on your clock.</p>
                     
                     <div className="flex flex-wrap gap-4 md:gap-6 mb-8">
-                        <button className="bg-[#3852B4] hover:bg-blue-600 transition-colors text-white px-5 py-2.5 rounded shadow-lg text-sm md:text-base cursor-pointer">Express Service</button>
-                        <button className="bg-[#3852B4] hover:bg-blue-600 transition-colors text-white px-5 py-2.5 rounded shadow-lg text-sm md:text-base cursor-pointer">Plan a Session</button>
+                        <button className="bg-[#3852B4] hover:bg-blue-600 transition-colors text-white px-5 py-2.5 rounded-full shadow-lg text-sm md:text-base cursor-pointer">Express Service</button>
+                        <button className="bg-[#3852B4] hover:bg-blue-600 transition-colors text-white px-5 py-2.5 rounded-full shadow-lg text-sm md:text-base cursor-pointer">Scheduled Service</button>
+                        <button className="bg-[#3852B4] hover:bg-blue-600 transition-colors text-white px-5 py-2.5 rounded-full shadow-lg text-sm md:text-base cursor-pointer">Get a Quote</button>
                     </div>
 
                     <div className="flex flex-wrap gap-6 md:gap-12">

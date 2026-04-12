@@ -10,6 +10,10 @@ import FAQ from './components/faq.jsx';
 import Footer from './components/footer.jsx';
 import BookingCTA from './components/bookingCTA.jsx';
 import WhatsAppButton from './components/whatsAppButton.jsx';
+import About from './components/about.jsx';
+import Contact from './components/contact.jsx';
+import Quote from './components/quote.jsx';
+import Booking from '/booking.jsx';
 
 function App() {
   return (
@@ -24,6 +28,10 @@ function App() {
       <FAQ />
       <BookingCTA />
       <Footer />
+      <About />
+      <Contact />
+      <Quote />
+      <Booking />
       <WhatsAppButton />
     </>
   )

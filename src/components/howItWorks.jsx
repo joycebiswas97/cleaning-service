@@ -47,7 +47,7 @@ function HowItWorks() {
                                 
                             </div>
                             {index < 2 && (
-                                <FaArrowRight size={40} className="text-[#3852B4] md:ml-10 rotate-90 md:rotate-0 mt-5 md:mt-0" />
+                                <FaArrowRight size={40} className="hidden md:block text-[#3852B4] md:ml-10" />
                             )}
                         </div>
                     ))}
