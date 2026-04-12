@@ -5,7 +5,7 @@ import { FiTwitter } from "react-icons/fi";
 function Footer() {
     return (
         <footer className="w-full bg-slate-900 text-slate-200 pt-[40px] pb-5 px-[5%] md:pt-[60px] font-sans mt-auto">
-            <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-[40px] max-w-[1200px] mx-auto pb-[40px] border-b border-slate-700">
+            <div className="grid grid-cols-[repeat(auto-fit,minmax(250px,1fr))] gap-[40px] max-w-[1200px] mx-auto pb-[40px] border-b border-slate-700 md:pl-20">
                 <div>
                     <div className="flex items-center gap-3 mb-4">
                         <img src={logo} alt="Logo" className="h-13 w-auto"/>

@@ -1,6 +1,7 @@
 import user1 from '../assets/user1.jpg';
 import user2 from '../assets/user2.jpg';
 import user3 from '../assets/user3.jpg';
+import { Link } from 'react-router-dom';
 
 function About() {
     const values = [
@@ -259,40 +260,6 @@ function About() {
                         </div>
                     ))}
                 </div>
-            </div>
-
-            {/* CTA */}
-            <div
-                style={{
-                    background: "#3852B4",
-                    color: "white",
-                    textAlign: "center",
-                    padding: "60px 40px",
-                }}
-            >
-                <h2 style={{ fontSize: "2rem", fontWeight: "800", marginBottom: "12px" }}>
-                    Ready for a Cleaner Space?
-                </h2>
-                <p style={{ opacity: 0.85, marginBottom: "28px", fontSize: "1.05rem" }}>
-                    Book your first cleaning session today and experience the Cleanlee difference.
-                </p>
-                <button
-                    style={{
-                        background: "white",
-                        color: "#3852B4",
-                        fontWeight: "700",
-                        padding: "14px 36px",
-                        borderRadius: "999px",
-                        border: "none",
-                        fontSize: "1rem",
-                        cursor: "pointer",
-                        transition: "transform 0.2s",
-                    }}
-                    onMouseEnter={(e) => (e.currentTarget.style.transform = "scale(1.05)")}
-                    onMouseLeave={(e) => (e.currentTarget.style.transform = "scale(1)")}
-                >
-                    Book a Service
-                </button>
             </div>
         </section>
     );

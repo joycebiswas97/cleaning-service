@@ -1,4 +1,5 @@
 import { FaCalendarCheck } from "react-icons/fa";
+import { Link } from "react-router-dom";
 
 function BookingCTA() {
     return (
@@ -12,10 +13,12 @@ function BookingCTA() {
                 </div>
                 
                 <div className="flex-shrink-0 w-full md:w-auto flex justify-center">
+                    <Link to="/booking">
                     <button className="bg-white text-[#3852B4] hover:bg-slate-50 font-bold py-4 px-10 rounded-full shadow-xl hover:shadow-2xl transform hover:-translate-y-1 transition-all duration-300 flex items-center justify-center gap-3 text-lg cursor-pointer group">
                         <FaCalendarCheck className="text-xl group-hover:scale-110 transition-transform" />
                         Book a Service Now
                     </button>
+                    </Link>
                 </div>
             </div>
             

@@ -8,6 +8,7 @@ function Booking() {
         time: "",
         bedrooms: "1",
         bathrooms: "1",
+        approxSize: "",
         extras: [],
         name: "",
         email: "",
@@ -128,7 +129,7 @@ function Booking() {
                             onClick={() => {
                                 setSubmitted(false);
                                 setStep(1);
-                                setForm({ serviceInfo: "", date: "", time: "", bedrooms: "1", bathrooms: "1", extras: [], name: "", email: "", phone: "", address: "", notes: "" });
+                                setForm({ serviceInfo: "", date: "", time: "", bedrooms: "1", bathrooms: "1", approxSize: "", extras: [], name: "", email: "", phone: "", address: "", notes: "" });
                             }}
                             style={{ ...btnBase, background: "#3852B4", color: "white", marginTop: "40px" }}
                         >
@@ -140,9 +141,9 @@ function Booking() {
                         {/* Progress Indicator */}
                         <div style={{ display: "flex", justifyContent: "space-between", marginBottom: "40px", position: "relative" }}>
                             <div style={{ position: "absolute", top: "50%", left: "0", right: "0", height: "4px", background: "#e2e8f0", zIndex: 0, transform: "translateY(-50%)", borderRadius: "2px" }} />
-                            <div style={{ position: "absolute", top: "50%", left: "0", width: `${(step - 1) * 50}%`, height: "4px", background: "#3852B4", zIndex: 0, transform: "translateY(-50%)", transition: "width 0.3s ease", borderRadius: "2px" }} />
+                            <div style={{ position: "absolute", top: "50%", left: "0", width: `${(step - 1) * 100}%`, height: "4px", background: "#3852B4", zIndex: 0, transform: "translateY(-50%)", transition: "width 0.3s ease", borderRadius: "2px" }} />
                             
-                            {[1, 2, 3].map((num) => (
+                            {[1, 2].map((num) => (
                                 <div key={num} style={{ 
                                     width: "40px", height: "40px", borderRadius: "50%", 
                                     background: step >= num ? "#3852B4" : "white", 
@@ -156,10 +157,10 @@ function Booking() {
                         </div>
 
                         <form onSubmit={handleSubmit}>
-                            {/* Step 1: Service Details */}
+                            {/* Step 1: Service Options & Schedule */}
                             {step === 1 && (
                                 <div style={{ animation: "fadeIn 0.4s ease" }}>
-                                    <h3 style={{ fontSize: "1.5rem", fontWeight: "700", marginBottom: "24px", color: "#3852B4" }}>1. Choose Your Service</h3>
+                                    <h3 style={{ fontSize: "1.5rem", fontWeight: "700", marginBottom: "24px", color: "#3852B4" }}>1. Service Options & Schedule</h3>
                                     
                                     <label style={labelStyle}>Select Service Type</label>
                                     <select name="serviceInfo" value={form.serviceInfo} onChange={handleChange} style={inputStyle} required>
@@ -167,23 +168,36 @@ function Booking() {
                                         {services.map(s => <option key={s} value={s}>{s}</option>)}
                                     </select>
 
-                                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }}>
-                                        <div>
-                                            <label style={labelStyle}>Bedrooms</label>
-                                            <select name="bedrooms" value={form.bedrooms} onChange={handleChange} style={inputStyle}>
-                                                {[1, 2, 3, 4, 5, "6+"].map(n => <option key={n} value={n}>{n} Bedroom{n !== 1 ? 's' : ''}</option>)}
+                                    {["Home Cleaning", "Deep Cleaning", "Move-In / Move-Out", ""].includes(form.serviceInfo) ? (
+                                        <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px", opacity: form.serviceInfo ? 1 : 0.5, pointerEvents: form.serviceInfo ? "auto" : "none" }}>
+                                            <div>
+                                                <label style={labelStyle}>Bedrooms</label>
+                                                <select name="bedrooms" value={form.bedrooms} onChange={handleChange} style={inputStyle}>
+                                                    {[1, 2, 3, 4, 5, "6+"].map(n => <option key={n} value={n}>{n} Bedroom{n !== 1 ? 's' : ''}</option>)}
+                                                </select>
+                                            </div>
+                                            <div>
+                                                <label style={labelStyle}>Bathrooms</label>
+                                                <select name="bathrooms" value={form.bathrooms} onChange={handleChange} style={inputStyle}>
+                                                    {[1, 1.5, 2, 2.5, 3, 3.5, 4, "4+"].map(n => <option key={n} value={n}>{n} Bathroom{n !== 1 ? 's' : ''}</option>)}
+                                                </select>
+                                            </div>
+                                        </div>
+                                    ) : (
+                                        <div style={{ paddingBottom: "10px" }}>
+                                            <label style={labelStyle}>Approximate Size (sq ft)</label>
+                                            <select name="approxSize" value={form.approxSize} onChange={handleChange} style={inputStyle}>
+                                                <option value="">-- Select Size --</option>
+                                                <option value="Under 1000 sq ft">Under 1,000 sq ft</option>
+                                                <option value="1000 - 2000 sq ft">1,000 - 2,000 sq ft</option>
+                                                <option value="2000 - 5000 sq ft">2,000 - 5,000 sq ft</option>
+                                                <option value="5000+ sq ft">5,000+ sq ft</option>
                                             </select>
                                         </div>
-                                        <div>
-                                            <label style={labelStyle}>Bathrooms</label>
-                                            <select name="bathrooms" value={form.bathrooms} onChange={handleChange} style={inputStyle}>
-                                                {[1, 1.5, 2, 2.5, 3, 3.5, 4, "4+"].map(n => <option key={n} value={n}>{n} Bathroom{n !== 1 ? 's' : ''}</option>)}
-                                            </select>
-                                        </div>
-                                    </div>
+                                    )}
 
                                     <label style={labelStyle}>Add Extras</label>
-                                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "16px", marginBottom: "20px" }}>
+                                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(140px, 1fr))", gap: "16px", marginBottom: "32px" }}>
                                         {extrasOptions.map((ext) => {
                                             const isSelected = form.extras.includes(ext.id);
                                             return (
@@ -203,13 +217,8 @@ function Booking() {
                                             );
                                         })}
                                     </div>
-                                </div>
-                            )}
 
-                            {/* Step 2: Date & Time */}
-                            {step === 2 && (
-                                <div style={{ animation: "fadeIn 0.4s ease" }}>
-                                    <h3 style={{ fontSize: "1.5rem", fontWeight: "700", marginBottom: "24px", color: "#3852B4" }}>2. Pick a Date & Time</h3>
+                                    <h4 style={{ fontSize: "1.2rem", fontWeight: "700", marginBottom: "16px", paddingBottom: "8px", borderBottom: "1px solid #e2e8f0", color: "#3852B4" }}>Pick a Date & Time</h4>
                                     
                                     <label style={labelStyle}>Preferred Date</label>
                                     <input type="date" name="date" value={form.date} onChange={handleChange} style={inputStyle} required />
@@ -225,10 +234,10 @@ function Booking() {
                                 </div>
                             )}
 
-                            {/* Step 3: Personal Details */}
-                            {step === 3 && (
+                            {/* Step 2: Personal Details */}
+                            {step === 2 && (
                                 <div style={{ animation: "fadeIn 0.4s ease" }}>
-                                    <h3 style={{ fontSize: "1.5rem", fontWeight: "700", marginBottom: "24px", color: "#3852B4" }}>3. Your Details</h3>
+                                    <h3 style={{ fontSize: "1.5rem", fontWeight: "700", marginBottom: "24px", color: "#3852B4" }}>2. Your Details</h3>
                                     
                                     <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "20px" }}>
                                         <div>
@@ -265,12 +274,12 @@ function Booking() {
                                     </button>
                                 ) : <div />}
                                 
-                                {step < 3 ? (
+                                {step < 2 ? (
                                     <button 
                                         type="button" 
                                         onClick={nextStep} 
                                         style={{ ...btnBase, background: "#3852B4", color: "white" }}
-                                        disabled={step === 1 && !form.serviceInfo}
+                                        disabled={step === 1 && (!form.serviceInfo || !form.date || !form.time)}
                                     >
                                         Continue
                                     </button>

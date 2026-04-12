@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
 import { FaHome, FaStar, FaPhoneAlt, FaBars, FaTimes } from "react-icons/fa";
 import { FcAbout } from "react-icons/fc";
 import { MdMiscellaneousServices } from "react-icons/md";
@@ -7,14 +8,17 @@ import icon from '../assets/logo.png'
 const menu = [
     {
         title: "Home",
+        path: "/",
         icon: <FaHome />
     },
     {
         title: "About",
+        path: "/about",
         icon: <FcAbout className='text-black' />
     },
     {
         title: "Services",
+        path: "/#services",
         icon: <MdMiscellaneousServices />,
         submenu: [
             "Home Cleaning",
@@ -28,16 +32,19 @@ const menu = [
     },
     {
         title: "Testimonials",
+        path: "/#testimonials",
         icon: <FaStar />
     },
     {
         title: "Contact",
+        path: "/contact",
         icon: <FaPhoneAlt />
     }
 ]
 function Navbar() {
     const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
     const [isServicesOpen, setIsServicesOpen] = useState(false);
+    const location = useLocation();
 
     return (
         <div className="sticky top-0 z-50 flex justify-between items-center h-16 md:h-20 p-4 md:p-10 bg-[#F8FAFC80] backdrop-blur-sm relative">
@@ -54,25 +61,34 @@ function Navbar() {
                 `}>
                     {menu.map((item, index) => (
                         <li key={index} className="icons relative group py-3 md:py-4 w-full md:w-auto border-b border-gray-100 md:border-none text-center md:text-left flex flex-col md:block items-center">
-                            <a href={item.submenu ? "#" : `#${item.title.toLowerCase()}`} 
+                            <Link to={item.submenu ? "#" : item.path} 
                                onClick={(e) => {
                                    if(item.submenu) {
                                        e.preventDefault();
                                        setIsServicesOpen(!isServicesOpen);
                                    } else {
                                        setIsMobileMenuOpen(false);
+                                       if (item.path === "/" && location.pathname === "/" && !location.hash) {
+                                            window.scrollTo({ top: 0, behavior: 'smooth' });
+                                       } else if (item.path.startsWith("/#") && location.pathname === "/" && location.hash === item.path.replace("/", "")) {
+                                            const elementId = item.path.replace("/#", "");
+                                            const element = document.getElementById(elementId);
+                                            if (element) {
+                                                element.scrollIntoView({ behavior: 'smooth' });
+                                            }
+                                       }
                                    }
                                }} 
                                className="flex items-center justify-center md:justify-start gap-[8px] w-full h-full text-inherit">
                                 <span className="text-xl md:text-base">{item.icon}</span>
                                 <span className="block transition-colors group-hover:text-[#3852B4] text-base font-semibold md:font-normal text-slate-800 md:text-inherit">{item.title}</span>
-                            </a>
+                            </Link>
                             {item.submenu && (
                                 <div className="md:absolute static top-full left-1/2 md:-translate-x-1/2 w-full md:w-[180px] md:opacity-0 md:invisible hidden md:block md:group-hover:opacity-100 md:group-hover:visible transition-all duration-300 z-50 pt-2 pointer-events-auto md:pointer-events-none md:group-hover:pointer-events-auto mt-2 md:mt-0">
                                     <ul className="bg-slate-50 md:bg-white shadow-inner md:shadow-xl rounded-xl border border-slate-100 overflow-hidden flex flex-col py-2">
                                         {item.submenu.map((sub, idx) => (
                                             <li key={idx} className="px-4 py-2.5 text-sm text-slate-600 hover:bg-[#F8FAFC] hover:text-[#3852B4] transition-colors font-medium whitespace-nowrap text-center md:text-left md:border-l-2 border-transparent hover:border-[#3852B4]">
-                                                {sub}
+                                                <Link to="/#services" className="block w-full h-full">{sub}</Link>
                                             </li>
                                         ))}
                                     </ul>
@@ -83,9 +99,9 @@ function Navbar() {
                                  <ul className={`${isServicesOpen ? "flex" : "hidden"} md:hidden bg-slate-50 rounded-xl overflow-hidden flex-col py-2 w-full mt-3 transition-all`}>
                                     {item.submenu.map((sub, idx) => (
                                         <li key={idx}>
-                                            <a href={`#services`} onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2.5 text-sm text-slate-600 hover:bg-[#e2e8f0] hover:text-[#3852B4] transition-colors font-medium text-center">
+                                            <Link to="/#services" onClick={() => setIsMobileMenuOpen(false)} className="block px-4 py-2.5 text-sm text-slate-600 hover:bg-[#e2e8f0] hover:text-[#3852B4] transition-colors font-medium text-center">
                                                 {sub}
-                                            </a>
+                                            </Link>
                                         </li>
                                     ))}
                                 </ul>
